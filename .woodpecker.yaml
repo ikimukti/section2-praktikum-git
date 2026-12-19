@@ -1,0 +1,6 @@
+steps:
+  - name: smoke
+    image: alpine:3.20
+    commands:
+      - echo "local CI smoke ok"
+      - ls -la

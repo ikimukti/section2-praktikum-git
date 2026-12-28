@@ -4,3 +4,21 @@ steps:
     commands:
       - echo "local CI smoke ok"
       - ls -la
+  - name: validate
+    image: alpine:3.20
+    commands:
+      - |
+        set -eu
+        for f in README.md LICENSE AGENTS.md CONTRIBUTING.md .gitignore \
+                 .github/ISSUE_TEMPLATE/laporan-bug.md \
+                 .github/ISSUE_TEMPLATE/usulan-fitur.md \
+                 .github/ISSUE_TEMPLATE/audit.md; do
+          test -s "$f" || { echo "file wajib hilang/kosong: $f"; exit 1; }
+        done
+        if [ -f index.html ]; then
+          grep -qi '<!DOCTYPE html>' index.html || { echo "index.html tanpa doctype"; exit 1; }
+          grep -qi '</html>' index.html || { echo "index.html tanpa </html>"; exit 1; }
+        else
+          echo "index.html tidak ada di branch ini (diketahui: hasil praktikum ada di development)"
+        fi
+        echo "validasi dasar ok"

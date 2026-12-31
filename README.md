@@ -39,14 +39,14 @@ Tidak ada proses build atau dependensi; halamannya HTML statis.
 
 ## CI
 
-`.woodpecker.yaml` (image `alpine:3.24`) menjalankan pemeriksaan ringan:
+`.woodpecker.yaml` (image `alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e`) menjalankan pemeriksaan ringan:
 file wajib ada dan tidak kosong, `LICENSE` teks GPL, blank issue mati,
 tidak ada file secret terlarang, dan bila `index.html` ada di branch yang
 diuji, doctype di awal file, `</html>`, dan `<title>` diperiksa. Pipeline
 ini belum terbukti pernah terpicu di ci.dijoki.in (webhook berstatus
 `unused` saat audit 2026-12-31) — lihat issue audit terkait; sampai ada
 bukti pipeline hijau, pemeriksaan yang sama bisa dijalankan manual dari
-isi `.woodpecker.yaml`.
+isi `.woodpecker.yaml`. Image CI dipin digest dan ditinjau manual berkala (Dependabot tidak memantau `.woodpecker.yaml`); terakhir ditinjau 2026-12-31 (alpine 3.25.1).
 
 ## Lisensi
 

@@ -2,7 +2,7 @@
 name: Audit
 about: Temuan audit dengan bukti yang bisa dicek ulang
 title: "[Audit] "
-labels: documentation
+labels: audit
 ---
 
 ## Temuan

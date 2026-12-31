@@ -19,7 +19,13 @@ dilabeli "kandidat".
 
 ## Pull request
 
+- Base/target PR adalah `main`. Jangan membuka PR ke branch artefak
+  praktikum (`development`/`featureA`/`featureB`/`master`).
+- Review oleh pemilik repo (`.github/CODEOWNERS`: `* @ikimukti`).
+
 - Satu PR satu tema, jelaskan bukti dan dampaknya.
 - Sebutkan cara verifikasi; repo ini tidak punya test suite, pemeriksaannya
-  pipeline Woodpecker (`.woodpecker.yaml`).
+  pipeline Woodpecker (`.woodpecker.yaml`); pipeline itu belum terbukti
+  terpicu di ci.dijoki.in, jadi jalankan pemeriksaan yang sama secara
+  manual dan sebut hasilnya di PR.
 - Perintah build/test di luar itu belum terverifikasi.

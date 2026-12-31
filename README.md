@@ -8,7 +8,7 @@ slide ke 75 dan dikumpulkan melalui GitHub.
 Repo arsip praktikum (dibuat 2022-02-17). Branch default `main` berisi
 dokumentasi dan konfigurasi CI; hasil latihan HTML-nya ada di branch-branch
 praktikum di bawah, belum digabung ke `main`. Keputusan menggabungkannya
-ada di tangan pemilik repo — lihat issue audit terkait.
+ada di tangan pemilik repo — lihat [issue #3](https://github.com/ikimukti/section2-praktikum-git/issues/3).
 
 ## Branch
 
@@ -22,23 +22,31 @@ ada di tangan pemilik repo — lihat issue audit terkait.
 
 ## Cara melihat hasil praktikum
 
-Buka `index.html` pada branch `development` di GitHub, atau clone lalu
-checkout branch tersebut dan buka file-nya di browser:
+Paling cepat: buka langsung
+[`index.html` pada branch `development`](https://github.com/ikimukti/section2-praktikum-git/blob/development/index.html)
+di GitHub. Atau clone lalu checkout branch tersebut dan buka file-nya di
+browser:
 
 ```bash
 git clone https://github.com/ikimukti/section2-praktikum-git.git
 cd section2-praktikum-git
 git checkout development
-# buka index.html di browser
+# buka index.html di browser, mis. xdg-open index.html (Linux) / open index.html (macOS) / start index.html (Windows)
+git switch main   # kembali ke branch default sesudah melihat
 ```
 
 Tidak ada proses build atau dependensi; halamannya HTML statis.
 
 ## CI
 
-`.woodpecker.yaml` menjalankan pemeriksaan ringan: file wajib ada dan tidak
-kosong, dan bila `index.html` ada di branch yang diuji, struktur dasarnya
-(`<!DOCTYPE html>`, `</html>`) diperiksa.
+`.woodpecker.yaml` (image `alpine:3.24`) menjalankan pemeriksaan ringan:
+file wajib ada dan tidak kosong, `LICENSE` teks GPL, blank issue mati,
+tidak ada file secret terlarang, dan bila `index.html` ada di branch yang
+diuji, doctype di awal file, `</html>`, dan `<title>` diperiksa. Pipeline
+ini belum terbukti pernah terpicu di ci.dijoki.in (webhook berstatus
+`unused` saat audit 2026-12-31) — lihat issue audit terkait; sampai ada
+bukti pipeline hijau, pemeriksaan yang sama bisa dijalankan manual dari
+isi `.woodpecker.yaml`.
 
 ## Lisensi
 

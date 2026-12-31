@@ -1,24 +1,28 @@
 steps:
-  - name: smoke
-    image: alpine:3.20
-    commands:
-      - echo "local CI smoke ok"
-      - ls -la
   - name: validate
-    image: alpine:3.20
+    image: alpine:3.24
     commands:
       - |
         set -eu
-        for f in README.md LICENSE AGENTS.md CONTRIBUTING.md .gitignore \
+        for f in README.md LICENSE AGENTS.md CONTRIBUTING.md SECURITY.md \
+                 CODE_OF_CONDUCT.md .gitignore .woodpecker.yaml \
+                 .github/CODEOWNERS .github/pull_request_template.md \
+                 .github/ISSUE_TEMPLATE/config.yml \
                  .github/ISSUE_TEMPLATE/laporan-bug.md \
                  .github/ISSUE_TEMPLATE/usulan-fitur.md \
                  .github/ISSUE_TEMPLATE/audit.md; do
           test -s "$f" || { echo "file wajib hilang/kosong: $f"; exit 1; }
         done
+        grep -q "GNU GENERAL PUBLIC LICENSE" LICENSE || { echo "LICENSE bukan teks GPL"; exit 1; }
+        grep -q "blank_issues_enabled: false" .github/ISSUE_TEMPLATE/config.yml || { echo "blank issue harus mati"; exit 1; }
+        for bad in .env id_rsa id_ed25519 credentials.json; do
+          test ! -e "$bad" || { echo "file secret terlarang ada: $bad"; exit 1; }
+        done
         if [ -f index.html ]; then
-          grep -qi '<!DOCTYPE html>' index.html || { echo "index.html tanpa doctype"; exit 1; }
+          head -c 200 index.html | grep -qi '<!DOCTYPE html>' || { echo "index.html tanpa doctype di awal"; exit 1; }
           grep -qi '</html>' index.html || { echo "index.html tanpa </html>"; exit 1; }
+          grep -qi '<title>' index.html || { echo "index.html tanpa title"; exit 1; }
         else
-          echo "index.html tidak ada di branch ini (diketahui: hasil praktikum ada di development)"
+          echo "index.html tidak ada di branch ini (diketahui: hasil praktikum ada di development, issue #3)"
         fi
         echo "validasi dasar ok"

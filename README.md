@@ -15,10 +15,25 @@ ada di tangan pemilik repo — lihat [issue #3](https://github.com/ikimukti/sect
 | Branch | Isi terbukti |
 | --- | --- |
 | `main` | Branch default. `README.md`, `LICENSE`, `.gitignore`, `.woodpecker.yaml`, dokumen tata kelola. Tidak ada `index.html`. |
-| `development` | Hasil gabungan latihan: `index.html` (1.465 byte) berisi fitur A dan B. |
+| `development` | Hasil gabungan latihan: `index.html` berisi fitur A dan B (daftar bernomor dan tabel). |
 | `featureA` | Latihan fitur A, `index.html` versi awal. |
-| `featureB` | Latihan fitur B, `index.html` (1.170 byte) dengan daftar dan tabel. |
-| `master` | Branch awal praktikum; `index.html`-nya kosong (0 byte). |
+| `featureB` | Latihan fitur B, `index.html` dengan daftar dan tabel. |
+| `master` | Branch awal praktikum; `index.html`-nya kosong. |
+
+
+## Isi fitur (dari berkas branch, bukan slide)
+
+- `featureA`: halaman awal dengan judul dan daftar bernomor
+  ("Ini Nomor 1" sampai "Ini Nomor 5").
+- `featureB`: menambah bagian fitur B dengan daftar dan tabel.
+- `development`: gabungan keduanya, hasil akhir latihan.
+Sumber/ringkasan tugas slide 75 sendiri belum ada di repo; tautan atau
+ringkasannya menunggu pemilik, tidak dikarang di sini (issue #15).
+Dokumen menyebut repo ini arsip praktikum; Wiki/Projects GitHub
+dimatikan 2027-01-02 dan label undangan kontribusi dicabut agar tidak
+bertentangan dengan status arsip. Menggabungkan `development` ke
+`main`, melindungi branch, atau mengarsipkan repo tetap keputusan
+pemilik (issue #3/#4/#14); branch artefak tidak diubah sepihak.
 
 ## Cara melihat hasil praktikum
 
